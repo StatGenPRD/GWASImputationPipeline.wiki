@@ -96,9 +96,17 @@ nohup /path/to/share/StudyID/AnalysisReadyData/Phase_Impute.sh >/path/to/share/S
 ```
 The e-mail notifications will come at the end of each phasing job (one per autosome) and will include exit status (any non-zero value indicates an error). When you start to receive these, you can check the ```Phase_Impute.out``` and ```.err``` files to ensure everything ran ok. You should expect the following files in the ```aligned-hg19``` directory:
 * a plink dataset containing all genotypes going into phasing ```alignment3*```
-* a strand/allele alignment report ```report-match.csv```. In this report, fail-filter should be **very** low, non-ACGT and no-match should be < 10k and the vast majority should be in match-plus.
+* a strand/allele alignment report ```report-match.csv```. In this report:
+  * fail-filter should be **very** low or zero - the result of re-applying the variant QC filters after any additional subject removals due to kinship (if no subjects are removed, it should be zero).
+  * not-autosomal should be zero - removed in the pre-imputation QC.
+  * non-ACGT should be < 20k - indels.
+  * no-match should be relatively low - variants not in the 1000 Genomes Phase 1 reference haplotypes.
+  * allele-mismatch should be **very** low or zero - positions in the 1000 Genomes Phase 1 reference haplotypes with different alleles than the array (either SNV vs indel or the array assay is for two non-reference alleles).
+  * match-minus should be zero.
+  * match-plus should contain the bulk of the variants.
 * an allele frequency comparison plot ```report-freq.png``` which should show a strong diagonal.
-If anything is wrong with these results, see the [Corrected data](#corrected) section betlow for how to kill the phasing and restart after correcting the data.
+
+If anything is wrong with these results, see the [Corrected data](#corrected) section below for how to kill the phasing and restart after correcting the data.
 
 
 ## <a name="monitor">Monitoring progress</a>
@@ -130,7 +138,7 @@ If there aren't a lot of running jobs from other users, then the queues may be i
    dl580                BIP   0/0/12
    dl580                BIP   0/0/12
 ```
-Where the lack of E afer the N/N/N indicates the queues are fine. If several are in E state, e-mail R&D_IT_Infra_Services@gsk.com and ask to reset. Be sure to include a screen cap of what you have observed and note that you are on the us1us0168 server.
+Where the lack of E after the N/N/N indicates the queues are fine. If several are in E state, e-mail R&D_IT_Infra_Services@gsk.com and ask to reset. Be sure to include a screen cap of what you have observed and note that you are on the us1us0168 server.
 
 
 ## <a name="check">Check results</a>
