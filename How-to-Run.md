@@ -51,6 +51,19 @@ Use the self-reported ancestry from dmenv (race dataset for race and demo datase
 #root of plink keep format file in phenotypes directory containing the subjects from the largest ancestry group
 MAJOR_POP=EUR
 ```
+Borrowing default ancestry grouping rules from HIBAG: If Ethnicity (ETHNIC) in the clinical data = "Hispanic or Latino", the subgroup ethnicity will be "Hispanic". "Hispanic" trumps any self-identified Race value. All other HIBAG ethnicity designations are based on clinical Race (RACE):
+ 
+|Clinical Race|HIBAG Ancestry|
+|---|---|
+|African American/African Heritage|AFR|
+|American Indian or Alaskan Native|AMR|
+|Asian - Central/South Asian Heritage|CSA|
+|Asian - East Asian Heritage|ASN|
+|Asian - Japanese Heritage|ASN|
+|Asian - South East Asian Heritage|ASN|
+|Native Hawaiian or Other Pacific Islander|PAC|
+|White - Arabic/North African Heritage|ARB|
+|White - White/Caucasian/European Heritage|EUR|
 
 
 ## <a name="execQC">Execute the pre-imputation QC</a>
